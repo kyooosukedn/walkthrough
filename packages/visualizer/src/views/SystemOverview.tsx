@@ -1,18 +1,7 @@
-import { useState, useEffect, useCallback } from "react";
-import {
-  ReactFlow,
-  applyNodeChanges,
-  applyEdgeChanges,
-  Background,
-  Controls,
-  MiniMap,
-  type Node,
-  type Edge,
-  type OnNodesChange,
-  type OnEdgesChange,
-} from "@xyflow/react";
-import "@xyflow/react/dist/style.css";
+import { useState, useEffect } from "react";
+import type { Node, Edge } from "@xyflow/react";
 import { useCodeMap } from "../data/context.js";
+import { GraphCanvas } from "../graph/index.js";
 import { DefaultNode } from "../graph/nodes/DefaultNode.tsx";
 import { treeToGraph } from "./layout.js";
 
@@ -30,15 +19,6 @@ export function SystemOverview() {
       setEdges(e);
     });
   }, [data]);
-
-  const onNodesChange: OnNodesChange = useCallback(
-    (changes) => setNodes((nds) => applyNodeChanges(changes, nds)),
-    [],
-  );
-  const onEdgesChange: OnEdgesChange = useCallback(
-    (changes) => setEdges((eds) => applyEdgeChanges(changes, eds)),
-    [],
-  );
 
   if (loading) {
     return (
@@ -58,26 +38,7 @@ export function SystemOverview() {
   }
 
   return (
-    <ReactFlow
-      nodes={nodes}
-      edges={edges}
-      onNodesChange={onNodesChange}
-      onEdgesChange={onEdgesChange}
-      nodeTypes={nodeTypes}
-      fitView
-      minZoom={0.1}
-      maxZoom={4}
-      proOptions={{ hideAttribution: true }}
-      style={{ background: "var(--bg)", width: "100%", height: "100%" }}
-      defaultEdgeOptions={{
-        type: "smoothstep",
-        style: { stroke: "var(--border-active)", strokeWidth: 1.5 },
-      }}
-    >
-      <Background gap={20} size={1} color="var(--border)" />
-      <Controls showInteractive={false} style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: 8 }} />
-      <MiniMap nodeColor={() => "var(--accent-primary)"} maskColor="rgba(10, 10, 15, 0.85)" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: 8 }} />
-    </ReactFlow>
+    <GraphCanvas nodes={nodes} edges={edges} nodeTypes={nodeTypes} />
   );
 }
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { resolve, join } from "node:path";
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { exec } from "node:child_process";
@@ -135,6 +135,13 @@ async function serve(codemap: unknown, port: number) {
     const url = `http://localhost:${port}`;
     console.log(`  ◆ Open: ${url}`);
     open(url);
+  }).on("error", (err: NodeJS.ErrnoException) => {
+    if (err.code === "EADDRINUSE") {
+      console.error(`  ✗ Port ${port} is in use. Try --port ${port + 1}`);
+    } else {
+      console.error(`  ✗ Server error: ${err.message}`);
+    }
+    process.exit(1);
   });
 }
 
