@@ -4,9 +4,9 @@
 
 > **For agentic workers:** Use isolated worktrees and implement only the assigned task. Use `superpowers:executing-plans` or an equivalent test-first workflow. Do not revert another worker's edits.
 
-**Goal:** Show a truthful, near-live account of Claude Code work in Walkthrough, then add Codex CLI through the same event boundary.
+**Goal:** Show a truthful, near-live account of Claude Code work in Walkthrough, then add Codex CLI through the same evea React activity panel. Claude plugin hooks and Codex CLI JSONL are separate adapters. nt boundary.
 
-**Architecture:** A loopback collector accepts bounded normalized events, keeps them in memory, and streams them to a React activity panel. Claude plugin hooks and Codex CLI JSONL are separate adapters. The integration owner wires the panel into the existing app after the adapters and UI have stable interfaces.
+**Architecture:** A loopback collector accepts bounded normalized events, keeps them in memory, and streams them to The integration owner wires the panel into the existing app after the adapters and UI have stable interfaces.
 
 **Tech stack:** Existing Node CLI, React/Vite visualizer, Claude Code hooks, Codex CLI `exec --json`, HTTP Server-Sent Events.
 
